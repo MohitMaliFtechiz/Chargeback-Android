@@ -1,0 +1,23 @@
+# Default ignored files
+/shelf/
+/workspace.xml
+/tasks.xml
+/gradle.xml
+/assetWizardSettings.xml
+/dictionaries
+/libraries
+/caches
+/modules.xml
+/navEditor.xml
+/vcs.xml
+/misc.xml
+/deploymentTargetDropDown.xml
+/render.experimental.xml
+/compiler.xml
+/encodings.xml
+/scopes/
+/sonarlint/
+/jarRepositories.xml
+/runConfigurations.xml
+/workspace/
+*.iml
