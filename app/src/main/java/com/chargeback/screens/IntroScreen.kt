@@ -125,7 +125,8 @@ private fun IntroSubtitle() {
         text = stringResource(R.string.chargeback_helps_message),
         color = Color.White.copy(alpha = 0.8f),
         fontSize = 14.sp,
-        textAlign = TextAlign.Center
+        textAlign = TextAlign.Center,
+        modifier = Modifier.padding(horizontal = TEN_DP)
     )
 }
 

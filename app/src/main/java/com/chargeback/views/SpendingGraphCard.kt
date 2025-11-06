@@ -1,4 +1,4 @@
-package com.chargeback.screens
+package com.chargeback.views
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -38,8 +38,7 @@ fun SpendingGraphCard() {
                 .padding(20.dp)
         ) {
             Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween
+                modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Column {
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -59,9 +58,7 @@ fun SpendingGraphCard() {
                     }
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "Sep 1 - 15 (this month)",
-                        fontSize = 12.sp,
-                        color = Color.Gray
+                        text = "Sep 1 - 15 (this month)", fontSize = 12.sp, color = Color.Gray
                     )
                 }
                 Column(horizontalAlignment = Alignment.End) {
@@ -73,9 +70,7 @@ fun SpendingGraphCard() {
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "Aug 1 - 31",
-                        fontSize = 12.sp,
-                        color = Color.Gray
+                        text = "Aug 1 - 31", fontSize = 12.sp, color = Color.Gray
                     )
                 }
             }

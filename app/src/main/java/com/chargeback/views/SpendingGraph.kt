@@ -1,4 +1,4 @@
-package com.chargeback.screens
+package com.chargeback.views
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -41,21 +41,21 @@ fun SpendingGraph() {
                 val y = height - padding - (value * (height - padding * 2))
                 Offset(x, y)
             }
-            
+
             if (points.isEmpty()) return path
-            
+
             path.moveTo(points[0].x, points[0].y)
-            
+
             for (i in 0 until points.size - 1) {
                 val current = points[i]
                 val next = points[i + 1]
-                
+
                 // Calculate control points for smooth curve using cubic Bezier
                 val controlPoint1X: Float
                 val controlPoint1Y: Float
                 val controlPoint2X: Float
                 val controlPoint2Y: Float
-                
+
                 if (i == 0) {
                     // First segment: smooth start
                     val dx = (next.x - current.x) * 0.4f
@@ -75,27 +75,25 @@ fun SpendingGraph() {
                     // Middle segments: smooth transitions using neighboring points
                     val prev = points[i - 1]
                     val nextNext = points[i + 2]
-                    
+
                     // Calculate tangent direction from previous to next point
                     val tangentX = (nextNext.x - prev.x) * 0.15f
                     val tangentY = (nextNext.y - prev.y) * 0.15f
-                    
+
                     // Control point 1: smooth entry into current point
                     controlPoint1X = current.x + tangentX
                     controlPoint1Y = current.y + tangentY
-                    
+
                     // Control point 2: smooth exit from next point
                     controlPoint2X = next.x - tangentX
                     controlPoint2Y = next.y - tangentY
                 }
-                
+
                 path.cubicTo(
-                    controlPoint1X, controlPoint1Y,
-                    controlPoint2X, controlPoint2Y,
-                    next.x, next.y
+                    controlPoint1X, controlPoint1Y, controlPoint2X, controlPoint2Y, next.x, next.y
                 )
             }
-            
+
             return path
         }
 
@@ -116,8 +114,7 @@ fun SpendingGraph() {
             close()
         }
         drawPath(
-            path = currentPathForFill,
-            color = BackGroundBlue.copy(alpha = 0.2f)
+            path = currentPathForFill, color = BackGroundBlue.copy(alpha = 0.2f)
         )
 
         // Draw current period line (blue) - smooth curve
@@ -133,16 +130,12 @@ fun SpendingGraph() {
         val lastX = padding + lastIndex * stepX
         val lastY = height - padding - (currentData.last() * (height - padding * 2))
         val endPoint = Offset(lastX, lastY)
-        
+
         drawCircle(
-            color = BackGroundBlue,
-            radius = 6.dp.toPx(),
-            center = endPoint
+            color = BackGroundBlue, radius = 6.dp.toPx(), center = endPoint
         )
         drawCircle(
-            color = Color.White,
-            radius = 3.dp.toPx(),
-            center = endPoint
+            color = Color.White, radius = 3.dp.toPx(), center = endPoint
         )
         
         // Draw vertical dotted line from blue line endpoint down to bottom
@@ -151,13 +144,9 @@ fun SpendingGraph() {
             lineTo(endPoint.x, height - padding)
         }
         drawPath(
-            path = dottedLinePath,
-            color = BackGroundBlue,
-            style = Stroke(
-                width = 2.dp.toPx(),
-                pathEffect = PathEffect.dashPathEffect(
-                    intervals = floatArrayOf(8.dp.toPx(), 4.dp.toPx()),
-                    phase = 0f
+            path = dottedLinePath, color = BackGroundBlue, style = Stroke(
+                width = 2.dp.toPx(), pathEffect = PathEffect.dashPathEffect(
+                    intervals = floatArrayOf(8.dp.toPx(), 4.dp.toPx()), phase = 0f
                 )
             )
         )
